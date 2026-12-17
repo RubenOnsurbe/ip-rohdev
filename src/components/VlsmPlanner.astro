@@ -1,0 +1,70 @@
+---
+// Dividir una red IPv4: en subredes iguales o por necesidades (VLSM).
+const headers = ['Nombre', 'Red', 'Máscara', 'Rango utilizable', 'Broadcast', 'Hosts disponibles', 'Hosts pedidos', 'Hosts que sobran'];
+---
+
+<div class="space-y-6">
+	<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+		<div class="space-y-5">
+			<div>
+				<label for="vlsm-network" class="field-label">Red de partida</label>
+				<input id="vlsm-network" type="text" class="field mt-2 font-mono" value="192.168.10.0/24" autocomplete="off" spellcheck="false" aria-describedby="vlsm-network-error" />
+				<p id="vlsm-network-error" class="error-text" aria-live="polite"></p>
+			</div>
+
+			<div>
+				<p class="field-label" id="vlsm-mode-label">Cómo dividir</p>
+				<div class="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="vlsm-mode-label">
+					<button type="button" class="segment" data-vlsm-mode="needs" aria-pressed="true">Por necesidades (VLSM)</button>
+					<button type="button" class="segment" data-vlsm-mode="equal" aria-pressed="false">Subredes iguales</button>
+				</div>
+			</div>
+		</div>
+
+		<div>
+			<div id="vlsm-needs-box">
+				<label for="vlsm-needs" class="field-label">Subredes y hosts que necesita cada una</label>
+				<textarea id="vlsm-needs" class="field textarea mt-2" spellcheck="false" aria-describedby="vlsm-needs-hint vlsm-needs-error">Wifi invitados 120
+Administración 50
+Servidores 10</textarea>
+				<p id="vlsm-needs-hint" class="mt-2 text-xs text-white/60">Una por línea: el nombre y, al final, el número de hosts. Se asignan de mayor a menor.</p>
+				<p id="vlsm-needs-error" class="error-text" aria-live="polite"></p>
+			</div>
+			<div id="vlsm-equal-box" hidden>
+				<label for="vlsm-count" class="field-label">Número de subredes</label>
+				<input id="vlsm-count" type="number" inputmode="numeric" min="1" step="1" class="field mt-2 font-mono" value="4" aria-describedby="vlsm-count-error" />
+				<p id="vlsm-count-error" class="error-text" aria-live="polite"></p>
+			</div>
+		</div>
+	</div>
+
+	<section aria-labelledby="vlsm-result-title" class="rounded-2xl border border-white/10 bg-white/5 p-6">
+		<h3 id="vlsm-result-title" class="sr-only">Resultado de la división</h3>
+		<p id="vlsm-signal" class="signal" aria-live="polite">PLAN · LISTO</p>
+		<p id="vlsm-summary" class="mt-3 text-white/80" aria-live="polite"></p>
+		<p id="vlsm-warning" class="mt-3 rounded-lg border border-accent/40 bg-accent/10 p-3 text-sm text-white" role="status" hidden></p>
+
+		<div id="vlsm-table-wrap" class="table-wrap">
+			<table class="data-table">
+				<caption>Subredes</caption>
+				<thead>
+					<tr>{headers.map((h) => <th scope="col">{h}</th>)}</tr>
+				</thead>
+				<tbody id="vlsm-tbody"></tbody>
+			</table>
+		</div>
+
+		<div class="form-footer mt-6">
+			<div class="flex flex-wrap gap-3">
+				<button type="button" id="vlsm-csv" class="action">Descargar CSV</button>
+				<button type="button" id="vlsm-copy-text" class="action-secondary">Copiar como texto</button>
+				<button type="button" id="vlsm-copy-md" class="action-secondary">Copiar como Markdown</button>
+			</div>
+			<p class="max-w-sm text-xs text-white/60">El CSV se genera en tu navegador y se descarga directamente.</p>
+		</div>
+	</section>
+</div>
+
+<script>
+	import '../scripts/vlsm-planner';
+</script>

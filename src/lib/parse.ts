@@ -11,6 +11,7 @@
  */
 import { parseIpv4, parseMask, parsePrefix } from './ipv4';
 import { parseIpv6 } from './ipv6';
+import { makeNet, type IpVersion, type Net } from './net';
 import { fail, ok, type Result } from './result';
 
 export interface Ipv4Input {
@@ -75,4 +76,53 @@ export function parseIpv6Input(input: string): Result<Ipv6Input> {
 	const prefix = parsePrefix(parts[1], 128);
 	if (!prefix.ok) return prefix;
 	return ok({ address: address.value, prefix: prefix.value });
+}
+
+export interface ParsedAddress {
+	version: IpVersion;
+	value: bigint;
+}
+
+/** Una dirección IPv4 o IPv6, sin prefijo. */
+export function parseAddress(input: string): Result<ParsedAddress> {
+	const text = input.trim();
+	if (text === '') return fail('Escribe una dirección IP.');
+	if (text.includes('/')) return fail('Escribe solo la dirección, sin prefijo.');
+	if (text.includes(':')) {
+		const r = parseIpv6(text);
+		return r.ok ? ok({ version: 6, value: r.value }) : r;
+	}
+	const r = parseIpv4(text);
+	return r.ok ? ok({ version: 4, value: BigInt(r.value) }) : r;
+}
+
+/**
+ * Una red IPv4 o IPv6. Sin prefijo se toma como un solo host (/32 o /128).
+ * Si trae bits de host (192.168.1.10/24), se normaliza a la red.
+ */
+export function parseNetwork(input: string): Result<Net> {
+	const text = input.trim();
+	if (text.includes(':')) {
+		const r = parseIpv6Input(text);
+		if (!r.ok) return r;
+		return ok(makeNet(6, r.value.address, r.value.prefix ?? 128));
+	}
+	const r = parseIpv4Input(text);
+	if (!r.ok) return r;
+	return ok(makeNet(4, BigInt(r.value.address), r.value.prefix ?? 32));
+}
+
+/** Lista de redes, una por línea (las líneas vacías se ignoran). */
+export function parseNetworkList(text: string, max: number): Result<Net[]> {
+	const nets: Net[] = [];
+	const lines = text.split(/\r?\n/);
+	for (let i = 0; i < lines.length; i += 1) {
+		const line = lines[i].trim();
+		if (!line) continue;
+		if (nets.length >= max) return fail(`Demasiadas redes: el máximo es ${max.toLocaleString('es-ES')}.`);
+		const r = parseNetwork(line);
+		if (!r.ok) return fail(`Línea ${i + 1}: ${r.error}`);
+		nets.push(r.value);
+	}
+	return ok(nets);
 }

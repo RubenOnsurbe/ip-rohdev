@@ -2,10 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import Ipv4Calculator from '../components/Ipv4Calculator.astro';
 import Ipv6Calculator from '../components/Ipv6Calculator.astro';
+import VlsmPlanner from '../components/VlsmPlanner.astro';
+import Summarizer from '../components/Summarizer.astro';
+import Checker from '../components/Checker.astro';
 
 const tabs = [
 	{ id: 'ipv4', label: 'IPv4', title: 'Calculadora IPv4' },
 	{ id: 'ipv6', label: 'IPv6', title: 'Calculadora IPv6' },
+	{ id: 'dividir', label: 'Dividir', title: 'Dividir una red (VLSM)' },
+	{ id: 'resumir', label: 'Resumir', title: 'Resumir rutas' },
+	{ id: 'comprobar', label: 'Comprobar', title: 'Comprobar' },
 ];
 
 const sectionClass = 'mx-auto w-full max-w-[1120px] scroll-mt-24 px-4 py-16 md:px-6 md:py-24';
@@ -57,6 +63,18 @@ const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-50
 		<div id="ipv6" role="tabpanel" aria-labelledby="tab-ipv6" class="mt-8 scroll-mt-24" hidden>
 			<h2 class="sr-only">Calculadora IPv6</h2>
 			<Ipv6Calculator />
+		</div>
+		<div id="dividir" role="tabpanel" aria-labelledby="tab-dividir" class="mt-8 scroll-mt-24" hidden>
+			<h2 class="sr-only">Dividir una red (VLSM)</h2>
+			<VlsmPlanner />
+		</div>
+		<div id="resumir" role="tabpanel" aria-labelledby="tab-resumir" class="mt-8 scroll-mt-24" hidden>
+			<h2 class="sr-only">Resumir rutas</h2>
+			<Summarizer />
+		</div>
+		<div id="comprobar" role="tabpanel" aria-labelledby="tab-comprobar" class="mt-8 scroll-mt-24" hidden>
+			<h2 class="sr-only">Comprobar</h2>
+			<Checker />
 		</div>
 	</section>
 

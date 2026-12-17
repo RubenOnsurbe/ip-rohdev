@@ -1,0 +1,37 @@
+---
+// Resumir rutas (supernetting), IPv4 o IPv6.
+import ResultRow from './ResultRow.astro';
+---
+
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+	<div>
+		<label for="sum-input" class="field-label">Redes, una por línea</label>
+		<textarea id="sum-input" class="field textarea mt-2 min-h-[14rem]" spellcheck="false" aria-describedby="sum-hint sum-error">192.168.0.0/24
+192.168.1.0/24
+192.168.2.0/24
+192.168.3.0/24</textarea>
+		<p id="sum-hint" class="mt-2 text-xs text-white/60">IPv4 o IPv6, sin mezclar. Hasta 4.096 redes. Sin prefijo, cada línea cuenta como un solo host.</p>
+		<p id="sum-error" class="error-text" aria-live="polite"></p>
+	</div>
+
+	<section aria-labelledby="sum-result-title" class="rounded-2xl border border-white/10 bg-white/5 p-6">
+		<h3 id="sum-result-title" class="sr-only">Resultado del resumen</h3>
+		<p id="sum-signal" class="signal" aria-live="polite">RESUMEN · EXACTO</p>
+		<dl class="mt-4">
+			<ResultRow label="Ruta resumida" id="sum-r-supernet" />
+			<ResultRow label="Redes de entrada" id="sum-r-count" copy={false} />
+			<ResultRow label="Direcciones cubiertas" id="sum-r-covered" copy={false} />
+		</dl>
+		<p id="sum-warning" class="mt-4 rounded-lg border border-accent/40 bg-accent/10 p-3 text-sm text-white" role="status" hidden></p>
+
+		<div class="mt-6 flex items-center justify-between gap-3">
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Prefijos mínimos que las cubren exactamente</p>
+			<button type="button" class="action-secondary shrink-0 px-2.5 py-1 text-xs" data-copy="sum-exact" aria-label="Copiar los prefijos mínimos" disabled>Copiar</button>
+		</div>
+		<pre id="sum-exact" class="mt-3 max-h-72 overflow-auto rounded-xl border border-white/10 bg-black/30 p-4 font-mono text-sm text-white">—</pre>
+	</section>
+</div>
+
+<script>
+	import '../scripts/summarizer';
+</script>
