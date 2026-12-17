@@ -53,3 +53,56 @@ export const IPV4_KIND_LABEL: Record<Ipv4Kind, string> = {
 	reservada: 'Reservada',
 	broadcast: 'Broadcast limitado',
 };
+
+/**
+ * Rangos IPv6 de uso especial, con su RFC.
+ * Fuente: registros de IANA «IPv6 Special-Purpose Address Registry» y «IPv6 Address Space».
+ */
+export type Ipv6Kind =
+	| 'global'
+	| 'ula'
+	| 'link-local'
+	| 'multicast'
+	| 'loopback'
+	| 'sin-especificar'
+	| 'documentacion'
+	| 'ipv4-mapeada'
+	| 'traduccion'
+	| 'reservada';
+
+export interface ReservedIpv6 {
+	cidr: string;
+	kind: Ipv6Kind;
+	name: string;
+	rfc: string;
+}
+
+export const RESERVED_IPV6: readonly ReservedIpv6[] = [
+	{ cidr: '::/128', kind: 'sin-especificar', name: 'Sin especificar', rfc: 'RFC 4291' },
+	{ cidr: '::1/128', kind: 'loopback', name: 'Loopback', rfc: 'RFC 4291' },
+	{ cidr: '::ffff:0:0/96', kind: 'ipv4-mapeada', name: 'IPv4 mapeada', rfc: 'RFC 4291' },
+	{ cidr: '64:ff9b::/96', kind: 'traduccion', name: 'Traducción IPv4/IPv6 (NAT64)', rfc: 'RFC 6052' },
+	{ cidr: '64:ff9b:1::/48', kind: 'traduccion', name: 'Traducción IPv4/IPv6 local', rfc: 'RFC 8215' },
+	{ cidr: '100::/64', kind: 'reservada', name: 'Descarte', rfc: 'RFC 6666' },
+	{ cidr: '2000::/3', kind: 'global', name: 'Unicast global', rfc: 'RFC 4291' },
+	{ cidr: '2001::/32', kind: 'traduccion', name: 'Teredo', rfc: 'RFC 4380' },
+	{ cidr: '2001:db8::/32', kind: 'documentacion', name: 'Documentación', rfc: 'RFC 3849' },
+	{ cidr: '2002::/16', kind: 'traduccion', name: '6to4', rfc: 'RFC 3056' },
+	{ cidr: '3fff::/20', kind: 'documentacion', name: 'Documentación', rfc: 'RFC 9637' },
+	{ cidr: 'fc00::/7', kind: 'ula', name: 'ULA (local única)', rfc: 'RFC 4193' },
+	{ cidr: 'fe80::/10', kind: 'link-local', name: 'Link-local', rfc: 'RFC 4291' },
+	{ cidr: 'ff00::/8', kind: 'multicast', name: 'Multicast', rfc: 'RFC 4291' },
+];
+
+export const IPV6_KIND_LABEL: Record<Ipv6Kind, string> = {
+	global: 'Unicast global',
+	ula: 'ULA',
+	'link-local': 'Link-local',
+	multicast: 'Multicast',
+	loopback: 'Loopback',
+	'sin-especificar': 'Sin especificar',
+	documentacion: 'Documentación',
+	'ipv4-mapeada': 'IPv4 mapeada',
+	traduccion: 'Traducción / transición',
+	reservada: 'Reservada',
+};

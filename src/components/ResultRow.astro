@@ -10,7 +10,7 @@ const { label, id, copy = true } = Astro.props;
 ---
 
 <div class="flex flex-col gap-1 border-b border-white/10 py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-	<dt class="font-mono text-xs uppercase tracking-[0.08em] text-white/60">{label}</dt>
+	<dt class="shrink-0 font-mono text-xs uppercase tracking-[0.08em] text-white/60">{label}</dt>
 	<dd class="flex min-w-0 items-center justify-between gap-3 sm:justify-end">
 		<span id={id} class="break-all font-mono text-white sm:text-right">—</span>
 		{

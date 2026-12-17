@@ -1,0 +1,56 @@
+---
+import ResultRow from './ResultRow.astro';
+import ShareLink from './ShareLink.astro';
+
+const examples = ['2001:db8::/48', '2001:db8:abcd:12::1/64', 'fd12:3456:789a::/48', 'fe80::1/64'];
+---
+
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+	<div class="space-y-5">
+		<div>
+			<label for="ipv6-input" class="field-label">Dirección IPv6</label>
+			<input
+				id="ipv6-input"
+				type="text"
+				class="field mt-2 font-mono"
+				value="2001:db8:abcd:12::1/64"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				aria-describedby="ipv6-hint ipv6-error"
+			/>
+			<p id="ipv6-hint" class="mt-2 text-xs text-white/60">
+				Con prefijo (<span class="font-mono">2001:db8::1/64</span>) o sin él: sin prefijo se calcula como /128.
+			</p>
+			<p id="ipv6-error" class="error-text" aria-live="polite"></p>
+		</div>
+
+		<div>
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Ejemplos</p>
+			<div class="mt-2 flex flex-wrap gap-2">
+				{examples.map((e) => <button type="button" class="segment font-mono" data-ipv6-example={e}>Prueba con {e}</button>)}
+			</div>
+		</div>
+	</div>
+
+	<section aria-labelledby="ipv6-result-title" class="rounded-2xl border border-white/10 bg-white/5 p-6">
+		<h3 id="ipv6-result-title" class="sr-only">Resultado IPv6</h3>
+		<p id="ipv6-signal" class="signal" aria-live="polite">RED · VÁLIDA</p>
+		<dl class="mt-4">
+			<ResultRow label="Comprimida" id="ipv6-r-compressed" />
+			<ResultRow label="Expandida" id="ipv6-r-expanded" />
+			<ResultRow label="Red" id="ipv6-r-network" />
+			<ResultRow label="Primera dirección" id="ipv6-r-first" />
+			<ResultRow label="Última dirección" id="ipv6-r-last" />
+			<ResultRow label="Direcciones" id="ipv6-r-total" />
+			<ResultRow label="Tipo" id="ipv6-r-kind" />
+			<ResultRow label="Zona inversa" id="ipv6-r-zone" />
+			<ResultRow label="PTR" id="ipv6-r-ptr" />
+		</dl>
+		<ShareLink id="ipv6-link" />
+	</section>
+</div>
+
+<script>
+	import '../scripts/ipv6-calculator';
+</script>
