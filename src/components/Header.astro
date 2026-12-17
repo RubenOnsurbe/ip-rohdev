@@ -1,7 +1,7 @@
 ---
 // Copia adaptada de porfolio-dev/src/components/Header.astro.
 // Solo cambian los enlaces, sin selector de idioma, y se añaden aria-expanded y aria-controls.
-// Copiada de pass-rohdev; añade los enlaces externos Herramientas y rohdev.es.
+// Copiada de pass-rohdev; solo enlaces de sección.
 const sectionLinks = [
 	{ href: '#ipv4', section: 'ipv4', label: 'IPv4' },
 	{ href: '#ipv6', section: 'ipv6', label: 'IPv6' },
@@ -9,11 +9,6 @@ const sectionLinks = [
 	{ href: '#resumir', section: 'resumir', label: 'Resumir' },
 	{ href: '#comprobar', section: 'comprobar', label: 'Comprobar' },
 	{ href: '#faq', section: 'faq', label: 'FAQ' },
-];
-// Enlaces externos del hub, sin estado activo.
-const externalLinks = [
-	{ href: 'https://tools.rohdev.es', label: 'Herramientas' },
-	{ href: 'https://rohdev.es', label: 'rohdev.es' },
 ];
 // Fuera de la portada, los enlaces de sección llevan a /#sección.
 const base = Astro.url.pathname === '/' ? '' : '/';
@@ -50,11 +45,6 @@ const navClass =
 			{
 				sectionLinks.map((link) => (
 					<a href={base + link.href} data-section={link.section} class={navClass}>{link.label}</a>
-				))
-			}
-			{
-				externalLinks.map((link) => (
-					<a href={link.href} class={navClass}>{link.label}</a>
 				))
 			}
 		</nav>
