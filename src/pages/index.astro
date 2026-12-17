@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ipv4Calculator from '../components/Ipv4Calculator.astro';
 
 const sectionClass = 'mx-auto w-full max-w-[1120px] scroll-mt-24 px-4 py-16 md:px-6 md:py-24';
 const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-500';
@@ -9,8 +10,8 @@ const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-50
 	title="Calculadora de subredes IPv4 e IPv6 · VLSM"
 	description="Calcula rangos, divide redes con VLSM, resume rutas y comprueba si una IP pertenece a una red. IPv4 e IPv6. Todo ocurre en tu navegador."
 >
-	<section id="ipv4" class={sectionClass}>
-		<p class={eyebrowClass}>$ ip calc 192.168.1.0/24</p>
+	<section id="herramienta" class={sectionClass}>
+		<p id="hero-command" class={eyebrowClass}>$ ip calc 192.168.1.0/24</p>
 		<h1 class="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
 			Calculadora de subredes IPv4 e IPv6
 		</h1>
@@ -20,5 +21,27 @@ const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-50
 		<p class="mt-2 text-sm text-white/60">
 			Todo ocurre en tu navegador. Las direcciones que escribes no salen de tu equipo ni se guardan.
 		</p>
+
+		<div class="mt-10 flex justify-end">
+			<button type="button" id="clear-all" class="action-secondary">Borrar todo</button>
+		</div>
+
+		<div id="ipv4" class="mt-6 scroll-mt-24">
+			<h2 class="sr-only">Calculadora IPv4</h2>
+			<Ipv4Calculator />
+		</div>
 	</section>
+
+	<p id="copy-live" class="sr-only" aria-live="polite"></p>
 </Layout>
+
+<script>
+	import { byId, clearAll, initCopyButtons } from '../scripts/dom';
+	import { setHeroCommand } from '../scripts/hero';
+
+	initCopyButtons();
+	byId('clear-all')?.addEventListener('click', () => {
+		clearAll();
+		setHeroCommand(null);
+	});
+</script>

@@ -1,0 +1,100 @@
+---
+import ResultRow from './ResultRow.astro';
+import BinaryView from './BinaryView.astro';
+import ShareLink from './ShareLink.astro';
+import { formatIpv4, prefixToMask } from '../lib/ipv4';
+
+const prefixes = Array.from({ length: 33 }, (_, p) => ({ value: p, label: `/${p} · ${formatIpv4(prefixToMask(p))}` }));
+const examples = ['10.0.0.0/8', '172.16.5.4/20', '192.168.1.10/24', '192.0.2.1/31'];
+---
+
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+	<div class="space-y-5">
+		<div>
+			<label for="ipv4-input" class="field-label">Dirección IPv4</label>
+			<input
+				id="ipv4-input"
+				type="text"
+				class="field mt-2 font-mono"
+				value="192.168.1.10/24"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				aria-describedby="ipv4-hint ipv4-error"
+			/>
+			<p id="ipv4-hint" class="mt-2 text-xs text-white/60">
+				Admite <span class="font-mono">192.168.1.10/24</span>, <span class="font-mono">192.168.1.10 255.255.255.0</span> o solo la dirección.
+			</p>
+			<p id="ipv4-error" class="error-text" aria-live="polite"></p>
+		</div>
+
+		<div>
+			<label for="ipv4-prefix" class="field-label">Prefijo</label>
+			<select id="ipv4-prefix" class="field mt-2 font-mono">
+				{prefixes.map((p) => <option value={p.value} selected={p.value === 24}>{p.label}</option>)}
+			</select>
+		</div>
+
+		<div class="grid gap-4 sm:grid-cols-2">
+			<div>
+				<label for="ipv4-mask" class="field-label">Máscara</label>
+				<input id="ipv4-mask" type="text" class="field mt-2 font-mono" value="255.255.255.0" autocomplete="off" spellcheck="false" aria-describedby="ipv4-mask-error" />
+				<p id="ipv4-mask-error" class="error-text" aria-live="polite"></p>
+			</div>
+			<div>
+				<label for="ipv4-wildcard" class="field-label">Wildcard</label>
+				<input id="ipv4-wildcard" type="text" class="field mt-2 font-mono" value="0.0.0.255" autocomplete="off" spellcheck="false" aria-describedby="ipv4-wildcard-error" />
+				<p id="ipv4-wildcard-error" class="error-text" aria-live="polite"></p>
+			</div>
+		</div>
+
+		<div>
+			<p class="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Ejemplos</p>
+			<div class="mt-2 flex flex-wrap gap-2">
+				{examples.map((e) => <button type="button" class="segment font-mono" data-ipv4-example={e}>Prueba con {e}</button>)}
+			</div>
+		</div>
+	</div>
+
+	<section aria-labelledby="ipv4-result-title" class="rounded-2xl border border-white/10 bg-white/5 p-6">
+		<h3 id="ipv4-result-title" class="sr-only">Resultado IPv4</h3>
+		<p id="ipv4-signal" class="signal" aria-live="polite">RED · VÁLIDA</p>
+
+		<dl class="mt-4">
+			<ResultRow label="Dirección" id="ipv4-r-address" />
+			<ResultRow label="Red" id="ipv4-r-network" />
+			<ResultRow label="Broadcast" id="ipv4-r-broadcast" />
+			<ResultRow label="Primera utilizable" id="ipv4-r-first" />
+			<ResultRow label="Última utilizable" id="ipv4-r-last" />
+			<ResultRow label="Hosts utilizables" id="ipv4-r-hosts" />
+			<ResultRow label="Total de direcciones" id="ipv4-r-total" />
+			<ResultRow label="Máscara" id="ipv4-r-mask" />
+			<ResultRow label="Wildcard" id="ipv4-r-wildcard" />
+			<ResultRow label="CIDR" id="ipv4-r-cidr" />
+			<ResultRow label="Tipo" id="ipv4-r-kind" />
+			<ResultRow label="Clase (solo informativa)" id="ipv4-r-class" />
+		</dl>
+		<p id="ipv4-note" class="mt-4 rounded-lg border border-cyan-400/30 bg-cyan-500/10 p-3 text-sm text-white/80" hidden></p>
+
+		<details class="group mt-6">
+			<summary class="cursor-pointer list-none font-mono text-xs uppercase tracking-[0.08em] text-cyan-400 hover:text-cyan-300">
+				<span aria-hidden="true" class="inline-block transition group-open:rotate-90">›</span> Otras representaciones
+			</summary>
+			<dl class="mt-2">
+				<ResultRow label="Binario" id="ipv4-r-binary" />
+				<ResultRow label="Hexadecimal" id="ipv4-r-hex" />
+				<ResultRow label="Entero decimal" id="ipv4-r-decimal" />
+				<ResultRow label="PTR" id="ipv4-r-ptr" />
+				<ResultRow label="Zona inversa" id="ipv4-r-zone" />
+			</dl>
+		</details>
+
+		<BinaryView id="ipv4-binary" />
+
+		<ShareLink id="ipv4-link" />
+	</section>
+</div>
+
+<script>
+	import '../scripts/ipv4-calculator';
+</script>

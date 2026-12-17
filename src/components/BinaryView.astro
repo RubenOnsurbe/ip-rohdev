@@ -1,0 +1,58 @@
+---
+// Vista binaria estilo HUD: bits de red en cian, bits de host en violeta y un
+// separador en la frontera del prefijo. La pinta renderBinary() de src/scripts/binary.ts.
+interface Props {
+	id: string;
+}
+const { id } = Astro.props;
+---
+
+<figure class="mt-8 rounded-xl border border-white/10 bg-black/30 p-4">
+	<figcaption class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.08em] text-white/60">
+		<span>Vista binaria</span>
+		<span class="flex gap-4">
+			<span><span class="bit-net">■</span> Red</span>
+			<span><span class="bit-host">■</span> Host</span>
+		</span>
+	</figcaption>
+	<div id={id} class="binary-view mt-3 overflow-x-auto" aria-hidden="true"></div>
+	<p id={`${id}-text`} class="sr-only"></p>
+</figure>
+
+<style is:global>
+	.binary-view .bin-row {
+		display: grid;
+		grid-template-columns: 6.5rem auto;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.25rem 0;
+		font-family: 'JetBrains Mono', ui-monospace, monospace;
+		font-size: 0.875rem;
+		white-space: nowrap;
+	}
+	.binary-view .bin-label {
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: rgb(255 255 255 / 0.6);
+	}
+	.bit-net {
+		color: #0ea5e9;
+	}
+	/* Violeta claro de la marca (el mismo del cursor), para cumplir el contraste AA sobre #050810 */
+	.bit-host {
+		color: #a78bfa;
+	}
+	.binary-view .bit-dot {
+		color: rgb(255 255 255 / 0.25);
+	}
+	.binary-view .bit-sep {
+		display: inline-block;
+		width: 2px;
+		height: 1.1em;
+		margin: 0 3px;
+		vertical-align: middle;
+		background: linear-gradient(180deg, #0ea5e9, #8b5cf6, #ec4899);
+		box-shadow: 0 0 6px rgba(14, 165, 233, 0.7);
+	}
+</style>
