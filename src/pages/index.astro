@@ -6,6 +6,7 @@ import VlsmPlanner from '../components/VlsmPlanner.astro';
 import Summarizer from '../components/Summarizer.astro';
 import Checker from '../components/Checker.astro';
 import QuickReference from '../components/QuickReference.astro';
+import Faq from '../components/Faq.astro';
 
 const tabs = [
 	{ id: 'ipv4', label: 'IPv4', title: 'Calculadora IPv4' },
@@ -16,8 +17,24 @@ const tabs = [
 	{ id: 'referencia', label: 'Referencia', title: 'Referencia rápida' },
 ];
 
+const howItWorks = [
+	{
+		title: 'Qué es el CIDR',
+		text: 'Una dirección IPv4 tiene 32 bits. En 192.168.1.0/24, el /24 dice que los 24 primeros bits son la red y los 8 restantes, los hosts. Es la notación que sustituyó a las clases A, B y C en 1993.',
+	},
+	{
+		title: 'Cómo se calcula la máscara',
+		text: 'La máscara pone a 1 los bits de red y a 0 los de host: /24 son 24 unos, es decir 255.255.255.0. La red sale de hacer un AND entre la dirección y la máscara, y el broadcast, de poner a 1 todos los bits de host.',
+	},
+	{
+		title: 'Por qué se restan 2 hosts',
+		text: 'La primera dirección identifica la red y la última es el broadcast, así que no se asignan a equipos: una /24 tiene 256 direcciones y 254 hosts. Excepciones: /31 (2 hosts, enlaces punto a punto) y /32 (1 host).',
+	},
+];
+
 const sectionClass = 'mx-auto w-full max-w-[1120px] scroll-mt-24 px-4 py-16 md:px-6 md:py-24';
 const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-500';
+const h2Class = 'mt-4 text-3xl font-bold md:text-4xl';
 ---
 
 <Layout
@@ -82,6 +99,28 @@ const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-50
 			<h2 class="sr-only">Referencia rápida</h2>
 			<QuickReference />
 		</div>
+	</section>
+
+	<section id="como-funciona" aria-labelledby="how-heading" class={sectionClass}>
+		<p class={eyebrowClass}>$ man ipcalc</p>
+		<h2 id="how-heading" class={h2Class}>Cómo funciona</h2>
+		<ol class="mt-12 grid gap-8 md:grid-cols-3">
+			{
+				howItWorks.map((step, index) => (
+					<li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+						<p class="font-mono text-sm text-cyan-400">{String(index + 1).padStart(2, '0')}</p>
+						<h3 class="mt-3 text-lg font-bold">{step.title}</h3>
+						<p class="mt-2 text-white/80">{step.text}</p>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section id="faq" aria-labelledby="faq-heading" class="mx-auto w-full max-w-[1120px] scroll-mt-24 px-4 pb-24 md:px-6">
+		<p class={eyebrowClass}>$ help --faq</p>
+		<h2 id="faq-heading" class={h2Class}>Preguntas frecuentes</h2>
+		<Faq />
 	</section>
 
 	<p id="copy-live" class="sr-only" aria-live="polite"></p>

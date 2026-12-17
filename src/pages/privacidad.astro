@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Privacidad · Calculadora de subredes IP"
+	description="Qué pasa con las direcciones y redes que escribes en la calculadora de subredes: se calculan en tu navegador, no se envían, no se guardan y no usamos cookies."
+>
+	<article class="mx-auto w-full max-w-[720px] px-4 py-16 md:px-6 md:py-24">
+		<p class="font-mono text-sm uppercase tracking-[0.08em] text-cyan-500">$ cat privacidad.txt</p>
+		<h1 class="mt-4 text-3xl font-bold md:text-4xl">Privacidad</h1>
+		<p class="mt-4 text-white/80">
+			Las direcciones y el diseño de una red interna dicen mucho de una organización. Por eso esta calculadora no envía ni guarda nada de lo que escribes. Esto es lo que pasa con tus datos.
+		</p>
+
+		<h2 class="mt-12 text-xl font-bold">Todo se calcula en tu navegador</h2>
+		<p class="mt-3 text-white/80">
+			Rangos, divisiones VLSM, resúmenes y comprobaciones se hacen con JavaScript en tu propio equipo. Lo que escribes no se envía a ningún servidor ni a ningún tercero. No consultamos WHOIS, DNS ni servicios de geolocalización, y no mostramos tu IP pública, porque para eso haría falta un servidor.
+		</p>
+
+		<h2 class="mt-10 text-xl font-bold">No se guarda nada</h2>
+		<p class="mt-3 text-white/80">
+			No usamos cookies, localStorage, sessionStorage ni IndexedDB, y las redes no se escriben en la dirección de la página. Cuando recargas la página o cierras la pestaña, desaparecen.
+		</p>
+
+		<h2 class="mt-10 text-xl font-bold">El enlace compartido</h2>
+		<p class="mt-3 text-white/80">
+			Si pulsas «Copiar enlace», se copia una dirección como <span class="font-mono">ip.rohdev.es/#192.168.1.0/24</span>. La red va detrás de la almohadilla (#), una parte del enlace que los navegadores no envían al servidor. La página la lee al abrirse para mostrar el cálculo, pero nunca la escribe por su cuenta: solo existe si tú copias el enlace.
+		</p>
+		<p class="mt-3 text-white/80">
+			Ten en cuenta que quien reciba el enlace verá la red. No lo compartas si es de una red interna.
+		</p>
+
+		<h2 class="mt-10 text-xl font-bold">Exportaciones</h2>
+		<p class="mt-3 text-white/80">
+			El CSV de las subredes se genera en tu navegador y se descarga directamente a tu equipo, sin pasar por ningún servidor.
+		</p>
+
+		<h2 class="mt-10 text-xl font-bold">Sin registro, sin anuncios, sin seguimiento</h2>
+		<p class="mt-3 text-white/80">
+			No hace falta cuenta. No hay anuncios ni analítica, y la página no carga nada de terceros: las fuentes van incluidas.
+		</p>
+
+		<h2 class="mt-10 text-xl font-bold">Lo que sí puede ocurrir</h2>
+		<p class="mt-3 text-white/80">
+			La página se sirve desde el hosting, que, como cualquier servidor web, puede registrar datos técnicos de la visita, como tu dirección IP pública. Eso no incluye nada de lo que escribes en la calculadora.
+		</p>
+		<p class="mt-3 text-white/80">
+			Si copias un resultado, queda en el portapapeles de tu equipo hasta que copies otra cosa. En un equipo compartido, pulsa «Borrar todo» y cierra la pestaña al terminar.
+		</p>
+
+		<p class="mt-12 text-sm text-white/60">
+			<a href="/" class="text-cyan-400 hover:underline">Volver a la calculadora</a>
+		</p>
+	</article>
+</Layout>

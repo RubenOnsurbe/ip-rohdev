@@ -1,0 +1,44 @@
+---
+// Preguntas frecuentes, con el mismo marcado que el FAQ de wifi y pass.
+const faq = [
+	{
+		question: '¿Qué diferencia hay entre máscara y wildcard?',
+		answer:
+			'Son la misma información al revés. La máscara (255.255.255.0) marca con unos los bits de red; la wildcard o máscara inversa (0.0.0.255) marca con unos los bits de host. La máscara se usa al configurar interfaces y la wildcard en ACL de Cisco y en OSPF.',
+	},
+	{
+		question: '¿Por qué /31 tiene 2 hosts?',
+		answer:
+			'En una red normal se reservan la primera dirección (la red) y la última (el broadcast), y por eso se restan 2. En un enlace punto a punto solo hay dos equipos y no hace falta broadcast, así que el RFC 3021 permite usar las dos direcciones de una /31. Ahorras la mitad de direcciones frente a una /30. Una /32 es una sola dirección: un host concreto o una loopback.',
+	},
+	{
+		question: '¿Qué es una ULA?',
+		answer:
+			'Una dirección IPv6 local única (fc00::/7, en la práctica fd00::/8). Es el equivalente a las redes privadas de IPv4: sirve dentro de tu organización y no se enruta en internet. El RFC 4193 pide generar los 40 bits siguientes al azar, para que no choquen dos redes si algún día se conectan.',
+	},
+	{
+		question: '¿Qué es VLSM?',
+		answer:
+			'Máscaras de subred de longitud variable: en lugar de partir la red en trozos iguales, cada subred recibe el tamaño justo para sus hosts. Así una wifi de 120 equipos y un enlace de 2 no gastan lo mismo. La calculadora asigna de mayor a menor para que los bloques no se solapen ni dejen huecos.',
+	},
+	{
+		question: '¿Envías mis IPs a algún sitio?',
+		answer:
+			'No. Todos los cálculos se hacen en tu navegador y nada sale de tu equipo: no hay servidor que reciba lo que escribes, ni cookies, ni almacenamiento, ni analítica. Puedes comprobarlo: después de cargar la página, desconecta internet y verás que sigue funcionando. Solo si pulsas «Copiar enlace», la red viaja en el enlace que tú compartes.',
+	},
+];
+---
+
+<div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+	{
+		faq.map((item) => (
+			<details class="group py-5">
+				<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white hover:text-cyan-400">
+					{item.question}
+					<span aria-hidden="true" class="font-mono text-cyan-400 transition group-open:rotate-45">+</span>
+				</summary>
+				<p class="mt-3 max-w-prose text-white/80">{item.answer}</p>
+			</details>
+		))
+	}
+</div>
