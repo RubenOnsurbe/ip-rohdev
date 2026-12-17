@@ -5,6 +5,7 @@ import Ipv6Calculator from '../components/Ipv6Calculator.astro';
 import VlsmPlanner from '../components/VlsmPlanner.astro';
 import Summarizer from '../components/Summarizer.astro';
 import Checker from '../components/Checker.astro';
+import QuickReference from '../components/QuickReference.astro';
 
 const tabs = [
 	{ id: 'ipv4', label: 'IPv4', title: 'Calculadora IPv4' },
@@ -12,6 +13,7 @@ const tabs = [
 	{ id: 'dividir', label: 'Dividir', title: 'Dividir una red (VLSM)' },
 	{ id: 'resumir', label: 'Resumir', title: 'Resumir rutas' },
 	{ id: 'comprobar', label: 'Comprobar', title: 'Comprobar' },
+	{ id: 'referencia', label: 'Referencia', title: 'Referencia rápida' },
 ];
 
 const sectionClass = 'mx-auto w-full max-w-[1120px] scroll-mt-24 px-4 py-16 md:px-6 md:py-24';
@@ -75,6 +77,10 @@ const eyebrowClass = 'font-mono text-sm uppercase tracking-[0.08em] text-cyan-50
 		<div id="comprobar" role="tabpanel" aria-labelledby="tab-comprobar" class="mt-8 scroll-mt-24" hidden>
 			<h2 class="sr-only">Comprobar</h2>
 			<Checker />
+		</div>
+		<div id="referencia" role="tabpanel" aria-labelledby="tab-referencia" class="mt-8 scroll-mt-24" hidden>
+			<h2 class="sr-only">Referencia rápida</h2>
+			<QuickReference />
 		</div>
 	</section>
 

@@ -1,0 +1,129 @@
+---
+// Referencia rápida: prefijos IPv4 /8–/32 y rangos reservados con su RFC. Se genera al compilar.
+import { formatIpv4, prefixToMask, prefixToWildcard, usableHostsForPrefix } from '../lib/ipv4';
+import { IPV4_KIND_LABEL, IPV6_KIND_LABEL, RESERVED_IPV4, RESERVED_IPV6 } from '../data/reserved';
+
+const fmt = (n: number) => n.toLocaleString('es-ES');
+const prefixes = Array.from({ length: 25 }, (_, i) => {
+	const p = i + 8;
+	const mask = formatIpv4(prefixToMask(p));
+	const wildcard = formatIpv4(prefixToWildcard(p));
+	const hosts = fmt(usableHostsForPrefix(p));
+	const total = fmt(2 ** (32 - p));
+	return { p, mask, wildcard, hosts, total, text: `/${p}\t${mask}\t${wildcard}\t${hosts}` };
+});
+---
+
+<div class="space-y-12">
+	<section aria-labelledby="ref-prefix-title">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h3 id="ref-prefix-title" class="text-lg font-bold">Prefijos IPv4</h3>
+			<div class="w-full sm:w-72">
+				<label for="ref-filter" class="field-label">Filtrar</label>
+				<input id="ref-filter" type="search" class="field mt-2 font-mono" placeholder="/26, 255.255.255.192, 62…" autocomplete="off" spellcheck="false" aria-controls="ref-prefix-table" />
+			</div>
+		</div>
+		<p id="ref-filter-status" class="sr-only" aria-live="polite"></p>
+		<div class="table-wrap">
+			<table id="ref-prefix-table" class="data-table">
+				<caption>Prefijos de /8 a /32 con máscara, wildcard y hosts</caption>
+				<thead>
+					<tr>
+						<th scope="col">Prefijo</th>
+						<th scope="col">Máscara</th>
+						<th scope="col">Wildcard</th>
+						<th scope="col">Hosts utilizables</th>
+						<th scope="col">Direcciones</th>
+						<th scope="col"><span class="sr-only">Copiar</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						prefixes.map((row) => (
+							<tr data-search={`/${row.p} ${row.mask} ${row.wildcard} ${row.hosts} ${row.hosts.replace(/\./g, '')} ${row.total}`}>
+								<th scope="row" class="font-mono">/{row.p}</th>
+								<td>{row.mask}</td>
+								<td>{row.wildcard}</td>
+								<td>{row.hosts}</td>
+								<td>{row.total}</td>
+								<td>
+									<button type="button" class="action-secondary px-2.5 py-1 text-xs" data-copy-text={row.text} aria-label={`Copiar la fila /${row.p}`}>
+										Copiar
+									</button>
+								</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+		<p id="ref-filter-empty" class="mt-3 text-sm text-white/60" hidden>Ningún prefijo coincide con el filtro.</p>
+	</section>
+
+	<section aria-labelledby="ref-v4-title">
+		<h3 id="ref-v4-title" class="text-lg font-bold">Rangos reservados IPv4</h3>
+		<div class="table-wrap">
+			<table class="data-table">
+				<caption>Rangos IPv4 de uso especial y su RFC</caption>
+				<thead>
+					<tr><th scope="col">Rango</th><th scope="col">Tipo</th><th scope="col">Uso</th><th scope="col">RFC</th></tr>
+				</thead>
+				<tbody>
+					{
+						RESERVED_IPV4.map((r) => (
+							<tr>
+								<th scope="row" class="font-mono">{r.cidr}</th>
+								<td class="!font-sans">{IPV4_KIND_LABEL[r.kind]}</td>
+								<td class="!font-sans">{r.name}</td>
+								<td>{r.rfc}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section aria-labelledby="ref-v6-title">
+		<h3 id="ref-v6-title" class="text-lg font-bold">Rangos reservados IPv6</h3>
+		<div class="table-wrap">
+			<table class="data-table">
+				<caption>Rangos IPv6 de uso especial y su RFC</caption>
+				<thead>
+					<tr><th scope="col">Rango</th><th scope="col">Tipo</th><th scope="col">Uso</th><th scope="col">RFC</th></tr>
+				</thead>
+				<tbody>
+					{
+						RESERVED_IPV6.map((r) => (
+							<tr>
+								<th scope="row" class="font-mono">{r.cidr}</th>
+								<td class="!font-sans">{IPV6_KIND_LABEL[r.kind]}</td>
+								<td class="!font-sans">{r.name}</td>
+								<td>{r.rfc}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+</div>
+
+<script>
+	// Filtro de la tabla de prefijos. No guarda nada.
+	const filter = document.getElementById('ref-filter') as HTMLInputElement | null;
+	const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ref-prefix-table tbody tr'));
+	const empty = document.getElementById('ref-filter-empty');
+	const status = document.getElementById('ref-filter-status');
+	filter?.addEventListener('input', () => {
+		const q = filter.value.trim().toLowerCase();
+		let visible = 0;
+		for (const row of rows) {
+			const show = !q || (row.dataset.search ?? '').toLowerCase().includes(q);
+			row.hidden = !show;
+			if (show) visible += 1;
+		}
+		if (empty) empty.hidden = visible > 0;
+		if (status) status.textContent = `${visible} ${visible === 1 ? 'prefijo' : 'prefijos'}`;
+	});
+</script>
